@@ -1,34 +1,42 @@
-# Adrian Yu | Personal Portfolio
+# Adrian Yu: portfolio
 
-Welcome to my personal portfolio! This project showcases my skills, projects, and technologies I work with as a Computer Engineering student and full-stack developer.
+My personal site, live at https://adrian-yu.vercel.app.
 
-Check it out here: https://adrian-yu.vercel.app
+It's a single page with my projects, skills, resume and a contact form, in light and dark themes.
 
----
+## Built with
 
-## 🚀 Features
+- Next.js 15 and React 19
+- TypeScript
+- Tailwind CSS
+- EmailJS for the contact form
+- Vercel for hosting and analytics
 
-- Responsive design built with **Next.js** and **React**
-- Projects section with images, tech stack icons, and GitHub links
-- About section with languages and technologies I use
-- Contact links for email, GitHub, and LinkedIn
-- Smooth scrolling and fade-in animations
-- Random Bible quotes with typing animation
+## Run it locally
 
----
+The app is in `personal-portfolio/`.
 
-## 🛠️ Tech Stack
+```bash
+cd personal-portfolio
+npm ci
+npm run dev
+```
 
-- **Next.js** – React framework for server-side rendering and routing  
-- **React** – UI components  
-- **Tailwind CSS** – Utility-first styling  
-- **Swiper.js** – Project carousel  
-- **React Icons** – Icons for social links and tech stack  
+Then open http://localhost:3000.
 
----
+The contact form needs three values in `personal-portfolio/.env.local`. They come from the EmailJS dashboard and are visible in the browser by design, so they are not secrets.
 
-## 📂 Folder Structure
-app/            → Next.js app folder with pages and components  
-components/     → React components (Navbar, AboutSection, ProjectsSection, ContactSection, BibleQuote)  
-public/         → Static assets like images, favicon, fonts  
-hooks/          → Custom React hooks  
+```
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
+```
+
+## Folders
+
+- `personal-portfolio/src/app`: the page, layout and styles
+- `personal-portfolio/src/app/components`: page sections
+- `personal-portfolio/public`: images, icons and the resume
+- `docs/design`: design mockups
+
+Releases and how to roll back are in [VERSION.md](VERSION.md). Pushing to `main` deploys the site.

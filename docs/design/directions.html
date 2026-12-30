@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adrian Yu portfolio: three directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{-webkit-font-smoothing:antialiased}a{color:inherit}
+.pick{position:sticky;top:0;z-index:9;display:flex;background:#111;font:600 14px Archivo,sans-serif}
+.pick button{flex:1;min-height:48px;border:0;background:#111;color:#aaa;font:inherit;cursor:pointer}
+.pick button[aria-selected=true]{background:#fff;color:#111}.pick button:focus-visible{outline:3px solid #ff5a1f;outline-offset:-3px}
+.dir{display:none}.dir.on{display:block}
+
+/* 1 Datasheet */
+#a{--ink:#14181d;--rule:#14181d;--sig:#e8420c;--mut:#5a636d;background:#fff;color:var(--ink);font:400 16px/1.5 Archivo,sans-serif}
+#a .page{max-width:1120px;margin:auto;padding:28px 28px 80px}
+#a header{display:grid;grid-template-columns:1fr auto;border-top:10px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0 10px;gap:20px;align-items:end}
+#a h1{font-size:clamp(46px,9vw,112px);line-height:.88;font-weight:750;font-stretch:78%;letter-spacing:-.025em}
+#a .part{text-align:right;font-size:14px;line-height:1.4;color:var(--mut)}#a .part b{color:var(--ink);display:block;font-size:17px}
+#a .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;padding:30px 0 40px}
+#a h2{font-size:21px;font-weight:700;font-stretch:88%;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px}
+#a .top p{margin-bottom:12px;max-width:44ch}#a nav a{display:inline-block;margin-right:18px;padding:10px 0;font-weight:600;text-underline-offset:4px}
+#a svg{width:100%;height:auto;display:block}#a .pin{cursor:pointer}#a .pin text{font:600 15px Archivo,sans-serif;fill:var(--ink)}#a .pin rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+#a .pin:hover rect,#a .pin.on rect,#a .pin:focus-visible rect{fill:var(--sig);stroke:var(--sig)}#a .pin.on text,#a .pin:hover text{fill:var(--sig)}#a .pin{outline:none}
+#a .proj{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 32px;border-top:1px solid var(--rule);padding:20px 0 28px;transition:opacity .15s}
+#alist{display:flex;flex-direction:column}#a .proj.dim{opacity:.35;order:1}#a .proj h3{font-size:29px;line-height:1.05;font-weight:700;font-stretch:80%}#a .proj small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+#a table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}#a th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:4px 12px 4px 0;border-bottom:1px solid #b9c0c7}
+#a td{padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid #dde1e5;width:50%}#a td:first-child{color:var(--sig)}
+#a footer{border-top:10px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* 2 Half court */
+#b{--floor:#e0ad6b;--line:#fff8ea;--paint:#14306b;--ink:#1b130a;background:var(--floor);color:var(--ink);font:500 17px/1.45 Barlow,sans-serif;background-image:repeating-linear-gradient(90deg,#0000 0 46px,#b9803e55 46px 47px)}
+#b .wrap{max-width:1240px;margin:auto;padding:26px 28px 70px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+#b h1{font:700 clamp(64px,11vw,150px)/.8 "Barlow Condensed",sans-serif;letter-spacing:-.02em;color:var(--paint)}
+#b .sub{margin:14px 0 18px;max-width:46ch}#b svg{width:100%;height:auto;display:block}
+#b .shot{cursor:pointer;outline:none}#b .shot circle{fill:var(--line);stroke:var(--paint);stroke-width:4;transition:fill .15s}#b .shot text{font:700 24px "Barlow Condensed",sans-serif;fill:var(--paint);text-anchor:middle}
+#b .shot.on circle,#b .shot:hover circle,#b .shot:focus-visible circle{fill:#d6361c;stroke:#d6361c}#b .shot.on .n,#b .shot:hover .n,#b .shot:focus-visible .n{fill:#fff}
+#b .card{background:var(--paint);color:#fff;padding:26px 28px 30px;position:sticky;top:72px}#b .card h2{font:700 50px/.95 "Barlow Condensed",sans-serif}#b .card p{margin-top:12px}
+#b dl{margin-top:20px;border-top:2px solid #ffffff55}#b dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff33}#b dt{font-weight:600;color:#ffd9a0}
+#b .links{margin-top:18px;font-weight:600}#b .links a{display:inline-block;padding:10px 18px 10px 0}
+
+/* 3 Receipt */
+#c{--ink:#17201b;background:#0b7a4b;color:var(--ink);font:400 14px/1.55 "Martian Mono",monospace;font-stretch:80%;padding:44px 16px 90px;min-height:100vh}
+#c .r{max-width:560px;margin:auto;background:#fbfcfa;padding:34px 30px 46px;--t:conic-gradient(from -45deg at 50% 100%,#0000 90deg,#000 0) 0 0/16px 8px repeat-x;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px))}
+#c h1{font-size:clamp(40px,10vw,66px);line-height:1;font-weight:700;font-stretch:75%;letter-spacing:-.05em}#c .hr{border-top:2px dashed var(--ink);margin:20px 0}
+#c details{border-bottom:1px dashed #9aa69f}#c summary{display:flex;justify-content:space-between;gap:14px;padding:13px 0;cursor:pointer;list-style:none;font-weight:600}#c summary::-webkit-details-marker{display:none}
+#c summary span:last-child{white-space:nowrap}#c details p{padding:0 0 14px 18px;max-width:52ch}#c details p b{font-weight:600}#c summary:focus-visible{outline:3px solid #0b7a4b}
+#c .bar{height:64px;margin-top:22px;background:repeating-linear-gradient(90deg,#17201b 0 2px,#0000 2px 5px,#17201b 5px 9px,#0000 9px 11px,#17201b 11px 12px,#0000 12px 17px)}
+@media(max-width:760px){#a .page{padding:16px 16px 60px}#a header,#a .top,#a .proj,#b .wrap{grid-template-columns:minmax(0,1fr)}#a .part{text-align:left}#a .top{gap:26px}#b .wrap{padding:20px 16px 50px;gap:22px}#b .card{position:static;padding:22px}#c .r{padding:26px 18px 40px}}
+</style></head><body>
+<div class="pick" role="tablist"><button role="tab" data-d="a" aria-selected="true">1. Datasheet</button><button role="tab" data-d="b" aria-selected="false">2. Half court</button><button role="tab" data-d="c" aria-selected="false">3. Receipt</button></div>
+
+<main id="a" class="dir on"><div class="page">
+<header><h1>Adrian Yu</h1><div class="part"><b>Computer engineer</b>Toronto, Ontario<br>Rev. December 2026</div></header>
+<div class="top"><div><h2>Description</h2><p>I build software that runs every day and has to be right: order tracking, bookkeeping, credit card due dates.</p><p>I studied computer engineering at Toronto Metropolitan University. Every project below lists what broke and how I fixed it.</p><nav><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Resume</a></nav></div>
+<div><h2>Pin configuration</h2><svg id="chip" viewBox="0 0 620 330" role="group" aria-label="Skills. Select one to see the projects that use it."></svg></div></div>
+<h2 style="border:0;margin:0">Projects and errata</h2><div id="alist"></div>
+<footer><p style="max-width:52ch">For we are God’s handiwork, created in Christ Jesus to do good works. Ephesians 2:10</p><p><a href="mailto:adriancsyu@gmail.com">adriancsyu@gmail.com</a></p></footer>
+</div></main>
+
+<main id="b" class="dir"><div class="wrap"><div><h1>Adrian Yu</h1><p class="sub">Computer engineer in Toronto. Pick a spot on the floor to see what I built from there. Close range is everyday tools; the arc is team and course work.</p><svg id="court" viewBox="0 0 700 560" role="group" aria-label="Projects on a basketball half court"></svg></div><aside class="card" id="bcard" aria-live="polite"></aside></div></main>
+
+<main id="c" class="dir"><div class="r"><h1>Adrian Yu</h1><p style="margin-top:12px">Computer engineer<br>Toronto, Ontario</p><div class="hr"></div><div id="clist"></div><div class="hr"></div><p>Email, GitHub, LinkedIn, Resume</p><p style="margin-top:14px">Let all that you do be done in love.<br>1 Corinthians 16:14</p><div class="bar" aria-hidden="true"></div></div></main>
+
+<script>
+const P=[
+{n:'Order Tracker',t:['Python','SQLite','FastAPI'],y:'2026',s:'Reads order emails from five inboxes every five minutes and shows where each order stands. It only reads. It never places or changes an order.',e:'Emails arrive late and out of order, so statuses could go backwards.',f:'Work out each status from the order’s full email history, not the latest message.',x:168,yy:80},
+{n:'Card Tracker',t:['TypeScript','Next.js','Postgres'],y:'2026, beta',s:'For Canadians with several credit cards: how much of each limit is used, what to pay before the statement closes, and what is due.',e:'Sign-up emails sent new users to a localhost link.',f:'The app now refuses that setting in production.',x:532,yy:80},
+{n:'Inventory & Books',t:['TypeScript','Node.js','SQLite'],y:'2026, in progress',s:'Desktop inventory and bookkeeping for a small reselling business: purchases, stock, sales, receipts and HST.',e:'Rounding loses pennies, and the books stop adding up.',f:'Store every amount in whole cents.',x:350,yy:50,k:1},
+{n:'HoopLab',t:['TypeScript','React','Node.js','AWS'],y:'Team project',s:'A basketball workout library and training planner, built with a teammate.',e:'Errata to be written with Adrian.',f:'',x:95,yy:330},
+{n:'The Reading Room',t:['Java'],y:'2023, course project',s:'A JavaFX bookstore: browse, search and buy books.',e:'Errata to be written with Adrian.',f:'',x:605,yy:330}];
+const $=s=>document.querySelector(s),act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.dir').forEach(d=>d.classList.toggle('on',d.id===b.dataset.d));scrollTo(0,0)});
+// datasheet
+$('#alist').innerHTML=P.map(p=>`<article class="proj" data-t="${p.t.join('|')}"><div><h3>${p.n}</h3><small>${p.y}</small><small>${p.t.join(', ')}</small></div><div><p>${p.s}</p>${p.f?`<table><tr><th>Known issue</th><th>Fix</th></tr><tr><td>${p.e}</td><td>${p.f}</td></tr></table>`:`<small>${p.e}</small>`}</div></article>`).join('');
+const L=['Python','TypeScript','Java','SQLite','Postgres'],R=['React','Next.js','Node.js','FastAPI','AWS'];
+$('#chip').innerHTML=`<rect x="190" y="14" width="240" height="302" fill="#14181d"/><path d="M290 14a20 20 0 0 0 40 0" fill="#fff"/><text x="310" y="160" fill="#fff" text-anchor="middle" style="font:750 44px Archivo;font-stretch:78%">AY</text><text x="310" y="186" fill="#b9c0c7" text-anchor="middle" style="font:500 15px Archivo">select a pin</text>`+[...L.map((t,i)=>[t,i,0]),...R.map((t,i)=>[t,i,1])].map(([t,i,r])=>{const y=38+i*56;return `<g class="pin" tabindex="0" role="button" data-p="${t}"><rect x="${r?430:0}" y="${y-13}" width="190" height="52" style="fill:transparent;stroke:none"/><rect x="${r?430:154}" y="${y}" width="36" height="26"/><text x="${r?478:142}" y="${y+18}" text-anchor="${r?'start':'end'}">${t}</text></g>`}).join('');
+let cur=null;document.querySelectorAll('.pin').forEach(g=>act(g,()=>{cur=cur===g.dataset.p?null:g.dataset.p;document.querySelectorAll('.pin').forEach(x=>x.classList.toggle('on',x.dataset.p===cur));document.querySelectorAll('#a .proj').forEach(a=>a.classList.toggle('dim',cur&&!a.dataset.t.split('|').includes(cur)))}));
+// court
+$('#court').innerHTML=`<g fill="none" stroke="#fff8ea" stroke-width="6"><path d="M4 4H696V556H4Z"/><rect x="255" y="4" width="190" height="225" fill="#14306b"/><circle cx="350" cy="229" r="70"/><path d="M50 4V130A315 315 0 0 0 650 130V4"/><path d="M310 40H390"/><path d="M280 556A70 70 0 0 1 420 556"/></g><circle cx="350" cy="62" r="17" fill="none" stroke="#d6361c" stroke-width="6"/>`+P.map((p,i)=>`<g class="shot" tabindex="0" role="button" aria-label="${p.n}" data-i="${i}"><circle cx="${p.x}" cy="${p.yy+90}" r="27"/><text class="n" x="${p.x}" y="${p.yy+98}">${i+1}</text><text x="${p.x}" y="${p.yy+144}" ${p.k?'style="fill:#fff"':''}>${p.n}</text></g>`).join('');
+const show=i=>{const p=P[i];document.querySelectorAll('.shot').forEach((s,k)=>s.classList.toggle('on',k==i));$('#bcard').innerHTML=`<h2>${p.n}</h2><p>${p.s}</p><dl><div><dt>When</dt><dd>${p.y}</dd></div><div><dt>Built with</dt><dd>${p.t.join(', ')}</dd></div>${p.f?`<div><dt>Missed</dt><dd>${p.e}</dd></div><div><dt>Rebound</dt><dd>${p.f}</dd></div>`:''}</dl><p class="links"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Resume</a></p>`};
+document.querySelectorAll('.shot').forEach(s=>act(s,()=>show(s.dataset.i)));show(0);
+// receipt
+$('#clist').innerHTML=P.map((p,i)=>`<details ${i?'':'open'}><summary><span>${p.n}</span><span>${p.y.split(',')[0]}</span></summary><p>${p.s}</p><p>${p.t.join(', ')}</p>${p.f?`<p><b>Returned:</b> ${p.e}<br><b>Exchanged:</b> ${p.f}</p>`:''}</details>`).join('');
+</script></body></html>
