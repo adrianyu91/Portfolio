@@ -1,25 +1,59 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { description, pins, projects } from './content.ts';
+import { cases, header, projects } from './content.ts';
+import { SIGNS, signLines } from './town/signs.ts';
 
-const allPins = [...pins.left, ...pins.right];
+const names = (list) => list.map((p) => p.name);
 
-test('pins are balanced and unique', () => {
-  assert.equal(pins.left.length, pins.right.length);
-  assert.equal(new Set(allPins).size, allPins.length);
+test('the projects are the eight buildings, less About Me', () => {
+  assert.deepEqual(names(projects).sort(), [
+    'CARLA Simulation',
+    'Card Tracker',
+    'EasyBooks',
+    'HoopLab',
+    'Order Tracker',
+    'The Reading Room',
+    'Trevona',
+  ]);
 });
 
-test('every pin is used by a project and every project tech is a pin', () => {
-  const used = new Set(projects.flatMap((p) => p.tech));
-  assert.deepEqual([...used].sort(), [...allPins].sort());
+test('closed projects are taped off and carry no links', () => {
+  const closed = projects.filter((p) => p.closed);
+  assert.deepEqual(
+    closed.map((p) => [p.name, p.closed.label]),
+    [
+      ['Card Tracker', 'BETA'],
+      ['Order Tracker', 'PRIVATE'],
+      ['EasyBooks', 'SOON'],
+    ],
+  );
+  for (const p of closed) assert.ok(!p.github && !p.website, p.name);
 });
 
-test('links are public repositories only', () => {
-  const linked = projects.filter((p) => p.link).map((p) => p.name);
-  assert.deepEqual(linked, ['CARLA Simulation', 'HoopLab', 'The Reading Room']);
+test('links are public repositories only, and Trevona has none yet', () => {
+  assert.deepEqual(
+    projects.flatMap((p) => [p.github, p.website].filter(Boolean)),
+    ['HoopLab', 'Bookstore-Application', 'CARLA-Simulation'].map((r) => `https://github.com/adrianyu91/${r}`),
+  );
 });
 
-test('description does not say student or graduated', () => {
-  assert.doesNotMatch(description.join(' '), /student|graduated/i);
+test('the title and About text do not say student or graduated', () => {
+  assert.equal(header.title, 'Software engineer');
+  assert.doesNotMatch(cases.map((c) => c.text).join(' '), /student|graduated/i);
+});
+
+// The pixel font is roughly this wide; the browser measures the real thing.
+const measure = (s) => s.length * 6 - 1;
+
+test('a long name wraps onto a two line sign', () => {
+  assert.deepEqual(signLines('CARLA Simulation', SIGNS.car, measure), ['CARLA', 'SIMULATION']);
+  assert.deepEqual(signLines('Order Tracker', SIGNS.order, measure), ['ORDER', 'TRACKER']);
+  assert.deepEqual(signLines('The Reading Room', SIGNS.book, measure), ['THE READING', 'ROOM']);
+});
+
+test('a sign follows a changed name and never drops a word', () => {
+  assert.deepEqual(signLines('Hoops', SIGNS.hoop, measure), ['HOOPS']);
+  assert.deepEqual(signLines('A Much Longer Name Than Before', SIGNS.car, measure).join(' '), 'A MUCH LONGER NAME THAN BEFORE');
+  assert.equal(signLines('Two Words', SIGNS.hoop, measure).length, 1);
 });

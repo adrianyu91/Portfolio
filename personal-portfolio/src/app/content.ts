@@ -1,16 +1,11 @@
-// Single source of truth for the text and project data on the site.
+// Single source of truth for the text and project data on the site. The town signs, the screens
+// and the project list are all drawn from here.
 
 export const header = {
   name: 'Adrian Yu',
-  title: 'Computer engineer',
-  location: 'Toronto, Ontario',
-  revision: 'Rev. December 2026',
+  title: 'Software engineer',
+  city: 'Toronto',
 };
-
-export const description = [
-  'I build software that runs every day and has to be right: order tracking, bookkeeping, credit card due dates.',
-  'My background is computer engineering at Toronto Metropolitan University. Every project below lists what broke and how I fixed it.',
-];
 
 export const links = {
   email: 'adriancsyu@gmail.com',
@@ -19,111 +14,180 @@ export const links = {
   resume: '/Adrian_Yu_Resume.pdf',
 };
 
+/** Painted on the wall of the About Me room, one entry per line. */
 export const verse = {
-  text: 'For we are God’s handiwork, created in Christ Jesus to do good works.',
-  reference: 'Ephesians 2:10',
+  lines: ["FOR WE ARE GOD'S", 'HANDIWORK'],
+  reference: 'EPHESIANS 2:10',
 };
 
-export const pins = {
-  left: ['Python', 'TypeScript', 'Java', 'SQLite', 'Postgres', 'OpenCV'],
-  right: ['React', 'Next.js', 'Node.js', 'FastAPI', 'AWS', 'Electron'],
-} as const;
-
-export type Tech = (typeof pins.left)[number] | (typeof pins.right)[number];
+export type ProjectId = 'tre' | 'hoop' | 'book' | 'card' | 'car' | 'order' | 'inv';
 
 export type Project = {
+  /** Picks the building that stands for this project. */
+  id: ProjectId;
   name: string;
-  when: string;
-  tech: Tech[];
-  summary: string;
-  issue: string;
-  fix: string;
+  description: string;
+  tech: string[];
   /** Public repositories only. */
-  link?: string;
+  github?: string;
+  website?: string;
+  /** An extra line under an open project. */
+  comingSoon?: string;
+  /** Present when the building is taped off. A closed project shows no links. */
+  closed?: { label: 'BETA' | 'PRIVATE' | 'SOON'; note: string };
 };
 
+/** In the order the buildings are placed: the first is nearest the top of the town. */
 export const projects: Project[] = [
   {
-    name: 'Order Tracker',
-    when: '2026',
-    tech: ['Python', 'SQLite', 'FastAPI'],
-    summary:
-      'Reads order emails from five inboxes every five minutes and shows where each order stands. It only reads. It never places or changes an order.',
-    issue: 'Emails arrive late and out of order, so statuses could go backwards.',
-    fix: 'Work out each status from the order’s full email history, not the latest message.',
+    id: 'tre',
+    name: 'Trevona',
+    description:
+      'My own business and biggest project: an auto-checkout service. I built the customer website and the admin tools that run it.',
+    tech: ['Next.js', 'TypeScript', 'Supabase'],
+    comingSoon: 'A public home page is on its way.',
   },
   {
-    name: 'Card Tracker',
-    when: '2026, beta',
-    tech: ['TypeScript', 'Next.js', 'React', 'Postgres'],
-    summary:
-      'For Canadians with several credit cards: how much of each limit is used, what to pay before the statement closes, and what is due.',
-    issue: 'Sign-up emails sent new users to a localhost link.',
-    fix: 'The app now refuses that setting in production.',
-  },
-  {
-    name: 'Inventory & Books',
-    when: '2026, in progress',
-    tech: ['TypeScript', 'Python', 'Electron', 'React', 'Node.js', 'SQLite'],
-    summary:
-      'Desktop inventory and bookkeeping for a small reselling business: purchases, stock, sales, receipts and HST.',
-    issue: 'Rounding loses pennies, and the books stop adding up.',
-    fix: 'Store every amount in whole cents.',
-  },
-  {
-    name: 'CARLA Simulation',
-    when: '2025 to 2026',
-    tech: ['Python', 'OpenCV'],
-    summary:
-      'Drives a car in the CARLA simulator, finds the lane from its camera and steers to stay in it.',
-    issue: 'One bad camera frame could make the lane centre jump.',
-    fix: 'Ignore any jump over 50 pixels and keep the last good position.',
-    link: 'https://github.com/adrianyu91/CARLA-Simulation',
-  },
-  {
+    id: 'hoop',
     name: 'HoopLab',
-    when: 'Team project, 2025',
+    description: 'A basketball workout library and training planner, built with a teammate.',
     tech: ['TypeScript', 'React', 'Node.js', 'AWS'],
-    summary: 'A basketball workout library and training planner, built with a teammate.',
-    issue:
-      'The category filter crashed: categories had become a list, but the filter still treated them as a set.',
-    fix: 'Check the list the right way, so filtering by category works.',
-    link: 'https://github.com/adrianyu91/HoopLab',
+    github: `${links.github}/HoopLab`,
   },
   {
+    id: 'book',
     name: 'The Reading Room',
-    when: '2023, course project',
-    tech: ['Java'],
-    summary: 'A JavaFX bookstore: browse, search and buy books.',
-    issue:
-      'The shop screen showed every customer the same points balance, 10205, left over from the design.',
-    fix: 'Show the signed-in customer’s own points.',
-    link: 'https://github.com/adrianyu91/Bookstore-Application',
+    description:
+      'A desktop bookstore where you can browse, search and buy books. It was a university course project.',
+    tech: ['Java', 'JavaFX'],
+    github: `${links.github}/Bookstore-Application`,
+  },
+  {
+    id: 'card',
+    name: 'Card Tracker',
+    description:
+      'Helps Canadians with several credit cards see how much of each limit is used, what to pay before a statement closes, and what’s due.',
+    tech: ['TypeScript', 'Next.js', 'Postgres'],
+    closed: { label: 'BETA', note: 'This project is in beta.' },
+  },
+  {
+    id: 'car',
+    name: 'CARLA Simulation',
+    description:
+      'A car that drives itself in the CARLA simulator. It finds the lane from its camera and steers to stay in it.',
+    tech: ['Python', 'OpenCV'],
+    github: `${links.github}/CARLA-Simulation`,
+  },
+  {
+    id: 'order',
+    name: 'Order Tracker',
+    description:
+      'Reads order emails from Walmart and Costco and shows where each order stands, all in one place.',
+    tech: ['Python', 'FastAPI', 'SQLite'],
+    closed: { label: 'PRIVATE', note: 'This project is private for now.' },
+  },
+  {
+    id: 'inv',
+    name: 'EasyBooks',
+    description:
+      'A desktop app for a small reselling business. It keeps track of purchases, stock, sales, receipts and HST.',
+    tech: ['TypeScript', 'Electron', 'SQLite'],
+    closed: { label: 'SOON', note: 'This project is still being built.' },
+  },
+];
+
+/** The eighth building, which holds the cases below. */
+export const about = { id: 'mus' as const, name: 'About Me' };
+
+export type CaseId = 'about' | 'resume' | 'github' | 'linkedin' | 'email';
+
+export type Case = {
+  id: CaseId;
+  label: string;
+  name: string;
+  text: string;
+  action?: string;
+};
+
+export const cases: Case[] = [
+  {
+    id: 'about',
+    label: 'ABOUT',
+    name: 'About me',
+    text: 'Hi, I’m Adrian, a software engineer in Toronto. I run Trevona, my own business, and I like building tools people use every day. My background is in computer engineering at TMU.',
+  },
+  {
+    id: 'resume',
+    label: 'RESUME',
+    name: 'Resume',
+    text: 'My education, work experience and projects on one page.',
+    action: 'Open resume',
+  },
+  {
+    id: 'github',
+    label: 'GITHUB',
+    name: 'GitHub',
+    text: 'The code for my public projects.',
+    action: 'Open GitHub',
+  },
+  {
+    id: 'linkedin',
+    label: 'LINKEDIN',
+    name: 'LinkedIn',
+    text: 'Where I’ve worked and studied.',
+    action: 'Open LinkedIn',
+  },
+  {
+    id: 'email',
+    label: 'EMAIL',
+    name: 'Email',
+    text: 'Want to talk? Send me an email.',
+    action: 'Send email',
   },
 ];
 
 export const meta = {
-  title: 'Adrian Yu, computer engineer',
-  description:
-    'Adrian Yu, computer engineer in Toronto, Ontario. Projects, what broke in each and how it was fixed.',
+  title: 'Adrian Yu, software engineer',
+  description: 'Adrian Yu, software engineer in Toronto. Projects, resume and contact.',
   url: 'https://adrian-yu.vercel.app',
 };
 
 export const ui = {
-  sections: {
-    description: 'Description',
-    pins: 'Pin configuration',
-    projects: 'Projects and errata',
-    contact: 'Contact',
+  menu: { leave: 'Leave', projects: 'Projects', contact: 'Contact', settings: 'Settings' },
+  projects: { title: 'Projects', builtWith: 'Built with', github: 'GitHub', website: 'Website' },
+  back: 'Back to town',
+  close: 'Close',
+  contact: { title: 'Contact', intro: 'Want to talk? Send me an email.' },
+  hint: {
+    keys: 'Walk with the arrow keys, or click a building',
+    touch: 'Tap a building to walk there',
+    room: 'Walk up to a case to open it',
   },
-  links: { email: 'Email', github: 'GitHub', linkedin: 'LinkedIn', resume: 'Resume' },
-  chip: {
-    group: 'Skills. Select one to see the projects that use it.',
-    initials: 'AY',
-    prompt: 'select a pin',
+  settings: {
+    title: 'Settings',
+    timeOfDay: 'Time of day',
+    sunrise: 'Sunrise',
+    noon: 'Noon',
+    sunset: 'Sunset',
+    night: 'Night',
+    live: 'Follow Toronto time',
+    season: 'Season',
+    seasons: {
+      auto: 'Real date',
+      spring: 'Spring',
+      summer: 'Summer',
+      fall: 'Fall',
+      winter: 'Winter',
+    },
+    lamps: 'Lamp posts',
+    lampModes: { auto: 'On at night', on: 'Always on', off: 'Always off' },
+    weather: 'Snow, petals and leaves',
+    hair: 'Hair',
+    shirt: 'Shirt',
+    bag: 'Backpack',
+    skin: 'Skin',
+    reset: 'Reset everything',
   },
-  project: { issue: 'Known issue', fix: 'Fix', source: 'Source on GitHub' },
-  theme: { toDark: 'Dark theme', toLight: 'Light theme' },
   form: {
     name: 'Name',
     email: 'Email',

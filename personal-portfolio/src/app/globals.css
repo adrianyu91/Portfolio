@@ -1,460 +1,398 @@
-@import "tailwindcss";
-
-/* Datasheet. Colours live here only; chip.test.mjs checks their contrast. */
-:root {
-  --bg: #ffffff;
-  --ink: #14181d;
-  --muted: #5a636d;
-  --signal: #c93a08;
-  --dim: #6a727b;
-  --hair: #dde1e5;
-  --hair-strong: #b9c0c7;
-  --chip: #14181d;
-  --chip-ink: #ffffff;
-  --chip-muted: #b9c0c7;
-  color-scheme: light;
-}
-
-.dark {
-  --bg: #12161a;
-  --ink: #eef1f3;
-  --muted: #a3adb6;
-  --signal: #ff8a5c;
-  --dim: #868f98;
-  --hair: #2a3138;
-  --hair-strong: #48515a;
-  --chip: #e6eaed;
-  --chip-ink: #14181d;
-  --chip-muted: #4a525b;
-  color-scheme: dark;
-}
-
-html {
-  background: var(--bg);
-}
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 16px/1.5 var(--font-archivo), sans-serif;
-  overflow-wrap: break-word;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-:focus-visible {
-  outline: 3px solid var(--signal);
-  outline-offset: 2px;
-}
-
-a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-button {
-  cursor: pointer;
-}
-
-.page {
-  max-width: 1120px;
-  margin: auto;
-  padding: 28px 28px 80px;
-}
-
-/* Header */
-.masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: end;
-  border-top: 10px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding: 12px 0 10px;
-}
-
-.masthead h1 {
-  font-size: clamp(46px, 9vw, 112px);
-  line-height: 0.88;
-  font-weight: 750;
-  font-stretch: 78%;
-  letter-spacing: -0.025em;
-}
-
-.part {
-  text-align: right;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
-}
-
-.part b {
-  display: block;
-  font-size: 17px;
-  color: var(--ink);
-}
-
-.theme-toggle {
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.theme-toggle .when-dark,
-.dark .theme-toggle .when-light {
-  display: none;
-}
-
-.dark .theme-toggle .when-dark {
-  display: inline;
-}
-
-/* Description and pin configuration */
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 44px;
-  padding: 30px 0 40px;
-}
-
-.page h2 {
-  font-size: 21px;
-  font-weight: 700;
-  font-stretch: 88%;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-}
-
-.top p {
-  max-width: 44ch;
-  margin-bottom: 12px;
-}
-
-.links a {
-  display: inline-block;
-  margin-right: 18px;
-  padding: 10px 0;
-  font-weight: 600;
-}
-
-/* Chip */
-.chip {
-  display: grid;
-  grid-template-columns:
-    minmax(max-content, 1fr) minmax(0, 240px)
-    minmax(max-content, 1fr);
-  padding-top: 4px;
-}
-
-.pins {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 8px;
-  padding: 14px 0;
-}
-
-.pin {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.pins-right .pin {
-  flex-direction: row-reverse;
-}
-
-.pin::after {
-  content: "";
-  width: 36px;
-  height: 26px;
-  border: 1.5px solid var(--ink);
-  background: var(--bg);
-}
-
-.pins-left .pin::after {
-  border-right: 0;
-}
-
-.pins-right .pin::after {
-  border-left: 0;
-}
-
-.pin:hover,
-.pin[aria-pressed="true"] {
-  color: var(--signal);
-}
-
-.pin:hover::after,
-.pin[aria-pressed="true"]::after {
-  border-color: var(--signal);
-  background: var(--signal);
-}
-
-.chip-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 10px 16px;
-  text-align: center;
-  background: var(--chip);
-  color: var(--chip-ink);
-}
-
-/* Pin 1 notch */
-.chip-body::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 40px;
-  height: 20px;
-  margin-left: -20px;
-  border-radius: 0 0 40px 40px;
-  background: var(--bg);
-}
-
-.chip-initials {
-  font-size: 44px;
-  line-height: 1;
-  font-weight: 750;
-  font-stretch: 78%;
-}
-
-.chip-note {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--chip-muted);
-}
-
-.chip-body ul {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.chip-body li a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.chip-body :focus-visible {
-  outline-color: var(--chip-ink);
-}
-
-/* Projects and errata */
-.page .projects-title {
-  border: 0;
+/* From the approved prototype. */
+* {
+  box-sizing: border-box;
   margin: 0;
 }
 
-.project {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 8px 32px;
-  border-top: 1px solid var(--ink);
-  padding: 20px 0 28px;
-  scroll-margin-top: 16px;
+[hidden] {
+  display: none !important;
 }
 
-.project h3 {
-  font-size: 29px;
-  line-height: 1.05;
-  font-weight: 700;
-  font-stretch: 80%;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #2b1d4a;
 }
 
-.project small {
-  display: block;
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--muted);
+body,
+button,
+select,
+input,
+textarea {
+  font: 400 25px/1.15 var(--font-jersey), monospace;
+  letter-spacing: 0.02em;
+  color: #2b1d4a;
 }
 
-.source {
+#g {
+  position: fixed;
+  left: 0;
+  top: 0;
+  touch-action: none;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  background: #2b1d4a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+
+.card,
+button,
+.btn,
+select {
+  background: #fff4dc;
+  border: 3px solid #2b1d4a;
+  box-shadow: 0 4px 0 #2b1d4a;
+}
+
+#who {
+  position: fixed;
+  left: 18px;
+  top: 16px;
+  padding: 10px 18px 12px;
+}
+
+#who h1 {
+  font-size: 44px;
+  line-height: 0.9;
+  font-weight: 400;
+}
+
+#who p {
+  font-size: 25px;
+  margin-top: 4px;
+}
+
+#menu {
+  position: fixed;
+  right: 18px;
+  top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+button,
+.btn {
   display: inline-block;
-  padding: 11px 0;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 8px 16px;
+  min-height: 46px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #2b1d4a;
 }
 
-.errata {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 14px;
-  font-size: 15px;
+button:hover,
+.btn:hover {
+  background: #ffd98a;
 }
 
-.errata dt {
-  border-bottom: 1px solid var(--hair-strong);
-  padding: 4px 12px 4px 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+:focus-visible {
+  outline: 4px solid #c8344a;
+  outline-offset: 2px;
 }
 
-.errata dd {
-  border-bottom: 1px solid var(--hair);
-  padding: 8px 12px 8px 0;
+#hint {
+  position: fixed;
+  left: 18px;
+  bottom: 16px;
+  background: #2b1d4a;
+  color: #fff;
+  padding: 9px 18px;
 }
 
-.errata .issue {
-  color: var(--signal);
+/* Settings */
+#set {
+  position: fixed;
+  right: 18px;
+  top: 82px;
+  width: 330px;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 16px 18px 20px;
 }
 
-/* Row and column placement, so the source order stays term then detail. */
-.errata dt:nth-of-type(1) { grid-area: 1 / 1; }
-.errata dd:nth-of-type(1) { grid-area: 2 / 1; }
-.errata dt:nth-of-type(2) { grid-area: 1 / 2; }
-.errata dd:nth-of-type(2) { grid-area: 2 / 2; }
-
-/* Dimmed rows change colour, not opacity, so they stay readable. */
-.project.dim,
-.project.dim :is(small, dt, dd, a) {
-  color: var(--dim);
+#set h2 {
+  font-weight: 400;
+  font-size: 34px;
 }
 
-.project.dim h3 {
-  font-weight: 500;
+#set .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
 
-/* Contact */
+#set label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+#set input[type="range"] {
+  width: 100%;
+  height: 36px;
+  accent-color: #c8344a;
+}
+
+#set input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: #c8344a;
+}
+
+#set input[type="color"] {
+  width: 64px;
+  height: 36px;
+  padding: 0;
+  border: 3px solid #2b1d4a;
+  background: none;
+  cursor: pointer;
+}
+
+#set select {
+  min-height: 42px;
+  padding: 2px 8px;
+  box-shadow: none;
+}
+
+#set .q {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+}
+
+#set .q button {
+  box-shadow: none;
+  padding: 4px 10px;
+  min-height: 40px;
+  font-size: 22px;
+}
+
+#set hr {
+  border: 0;
+  border-top: 3px solid #2b1d4a;
+  margin: 10px 0;
+}
+
+#set .reset {
+  margin-top: 12px;
+}
+
+#rise {
+  font-size: 21px;
+}
+
+/* Screens */
+dialog {
+  margin: auto;
+  border: 4px solid #2b1d4a;
+  padding: 0;
+  background: #fff4dc;
+  color: #2b1d4a;
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-shadow: 0 10px 0 #2b1d4a;
+}
+
+dialog::backdrop {
+  background: #1b1440a0;
+}
+
+.top {
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 110px;
+}
+
+.top .art {
+  display: contents;
+}
+
+.top canvas {
+  image-rendering: pixelated;
+  width: auto;
+  height: 118px;
+  flex: none;
+  max-width: 45%;
+  object-fit: contain;
+}
+
+.top h2 {
+  font-size: 44px;
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.tape {
+  height: 28px;
+  background: repeating-linear-gradient(-45deg, #ffd23c 0 22px, #2b1d4a 22px 44px);
+}
+
+.in {
+  padding: 22px 26px 28px;
+}
+
+.in p + p,
+#list p + p {
+  margin-top: 12px;
+}
+
+.in .st {
+  font-size: 32px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.all article,
+#list article {
+  border-top: 3px solid #2b1d4a;
+  padding: 16px 0;
+}
+
+.all h3,
+#list h3 {
+  font-weight: 400;
+  font-size: 32px;
+}
+
+/* Contact form */
 .contact {
-  padding: 24px 0 48px;
+  margin-top: 16px;
 }
 
-.contact form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 32px;
-  max-width: 760px;
-}
-
-.field label {
+.contact label {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+  margin-bottom: 10px;
 }
 
-.field :is(input, textarea) {
+.contact :is(input, textarea) {
+  display: block;
   width: 100%;
   min-height: 44px;
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 1px solid var(--ink);
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 3px solid #2b1d4a;
   border-radius: 0;
-  background: transparent;
-  color: var(--ink);
+  background: #fff;
 }
 
-.field textarea {
+.contact textarea {
   resize: vertical;
 }
 
-.wide {
-  grid-column: 1 / -1;
-}
-
-.send {
-  display: flex;
-  flex-wrap: wrap;
+.contact .row {
   align-items: center;
-  gap: 12px 20px;
+  margin-top: 6px;
 }
 
-.send button {
-  min-height: 44px;
-  padding: 0 24px;
-  border: 1.5px solid var(--ink);
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 600;
-}
-
-.send button[aria-disabled="true"] {
+.contact button[aria-disabled="true"] {
   cursor: progress;
-  background: var(--bg);
-  color: var(--ink);
 }
 
-.send .failed {
-  color: var(--signal);
+.contact .failed {
+  color: #a82c3c;
 }
 
-/* Footer */
-.colophon {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
-  border-top: 10px solid var(--ink);
-  padding-top: 14px;
+/* The text version, shown only without JavaScript (see page.tsx). */
+#list {
+  display: none;
+  max-width: 720px;
+  margin: 16px auto 24px;
+  padding: 22px 26px 28px;
 }
 
-.colophon p {
-  max-width: 52ch;
+#list h1 {
+  font-weight: 400;
+  font-size: 44px;
 }
 
-.colophon a {
-  display: inline-block;
-  padding: 10px 0;
+#list h2 {
+  font-weight: 400;
+  font-size: 34px;
+  margin: 20px 0 8px;
 }
 
-@media (max-width: 760px) {
-  .page {
-    padding: 16px 16px 60px;
+@media (max-width: 700px) {
+  #who {
+    left: 10px;
+    top: 10px;
+    padding: 8px 12px;
   }
 
-  .masthead,
-  .top,
-  .project,
-  .contact form,
-  .errata {
-    grid-template-columns: minmax(0, 1fr);
+  #who h1 {
+    font-size: 32px;
   }
 
-  .part {
-    text-align: left;
+  #who p {
+    font-size: 19px;
+  }
+
+  #menu {
+    right: 10px;
+    top: 10px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #menu button {
+    padding: 5px 12px;
+    font-size: 22px;
+    min-height: 44px;
+  }
+
+  #hint {
+    left: 10px;
+    bottom: 10px;
+    font-size: 21px;
+  }
+
+  #set {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 52dvh;
   }
 
   .top {
-    gap: 26px;
+    padding: 14px 16px;
+    gap: 14px;
   }
 
-  .errata dt:nth-of-type(n),
-  .errata dd:nth-of-type(n) {
-    grid-area: auto;
+  .top canvas {
+    height: 88px;
   }
 
-  .pin {
-    gap: 6px;
+  .top h2 {
+    font-size: 34px;
   }
 
-  .pin::after {
-    width: 14px;
-    height: 22px;
+  .in {
+    padding: 18px;
   }
 
-  .chip-body {
-    padding-inline: 4px;
+  #list {
+    margin: 8px;
+    padding: 18px;
   }
 }

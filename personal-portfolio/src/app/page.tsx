@@ -1,52 +1,49 @@
-import ContactSection from './components/ContactSection';
-import Datasheet from './components/Datasheet';
-import ThemeToggle from './components/ThemeToggle';
-import { description, header, links, ui, verse } from './content';
+import { cases, header, links, ui } from './content';
+import ProjectList, { external } from './town/ProjectList';
+import Town from './town/Town';
 
-const external = { target: '_blank', rel: 'noopener noreferrer' };
+// Without JavaScript the town cannot run, so the text version takes its place.
+const noScript = '#town{display:none}#list{display:block}html,body{height:auto;overflow:auto}';
 
 export default function Home() {
+  const about = cases.find((c) => c.id === 'about')!;
   return (
-    <div className="page">
-      <header className="masthead">
+    <>
+      <noscript>
+        <style>{noScript}</style>
+      </noscript>
+      <Town />
+      <main id="list" className="card">
         <h1>{header.name}</h1>
-        <div className="part">
-          <b>{header.title}</b>
-          {header.location}
-          <br />
-          {header.revision}
-          <br />
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <main>
-        <Datasheet>
-          <section aria-labelledby="description-title">
-            <h2 id="description-title">{ui.sections.description}</h2>
-            {description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+        <p>
+          {header.title}, {header.city}
+        </p>
+        <section aria-labelledby="about-title">
+          <h2 id="about-title">{about.name}</h2>
+          <p>{about.text}</p>
+        </section>
+        <section aria-labelledby="projects-title">
+          <h2 id="projects-title">{ui.projects.title}</h2>
+          <ProjectList />
+        </section>
+        <nav className="row" aria-label={ui.contact.title}>
+          <a className="btn" href={`mailto:${links.email}`}>
+            {links.email}
+          </a>
+          {cases
+            .filter((c) => c.id === 'resume' || c.id === 'github' || c.id === 'linkedin')
+            .map((c) => (
+              <a
+                key={c.id}
+                className="btn"
+                href={links[c.id as 'resume' | 'github' | 'linkedin']}
+                {...external}
+              >
+                {c.name}
+              </a>
             ))}
-            <nav className="links" aria-label="Contact links and resume">
-              <a href={`mailto:${links.email}`}>{ui.links.email}</a>
-              <a href={links.github} {...external}>{ui.links.github}</a>
-              <a href={links.linkedin} {...external}>{ui.links.linkedin}</a>
-              <a href={links.resume} {...external}>{ui.links.resume}</a>
-            </nav>
-          </section>
-        </Datasheet>
-
-        <ContactSection />
+        </nav>
       </main>
-
-      <footer className="colophon">
-        <p>
-          {verse.text} {verse.reference}
-        </p>
-        <p>
-          <a href={`mailto:${links.email}`}>{links.email}</a>
-        </p>
-      </footer>
-    </div>
+    </>
   );
 }
