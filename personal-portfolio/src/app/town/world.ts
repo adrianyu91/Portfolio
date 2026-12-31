@@ -2,11 +2,11 @@
 // The maths is the approved prototype's.
 import {
   BUILDINGS,
-  LAY,
   ORDER,
   ROOM,
   SHORE,
   caseX,
+  layoutFor,
   type BuildingId,
   type Layout,
   type Point,
@@ -45,8 +45,8 @@ const segD = (px: number, py: number, [ax, ay]: Point, [bx, by]: Point) => {
   return Math.hypot(px - ax - dx * t, py - ay - dy * t);
 };
 
-export function buildWorld(tall: boolean, closed: ReadonlySet<BuildingId>): World {
-  const L = tall ? LAY.tall : LAY.wide;
+export function buildWorld(tall: boolean, width: number, closed: ReadonlySet<BuildingId>): World {
+  const L = layoutFor(tall, width);
   const {
     W,
     H,
@@ -108,7 +108,7 @@ export function buildWorld(tall: boolean, closed: ReadonlySet<BuildingId>): Worl
     }
 
   const r = rng(12);
-  for (let i = 0; i < 2600 && trees.length < (tall ? 13 : 30); i++) {
+  for (let i = 0; i < 2600 && trees.length < (tall ? 13 : Math.round(W / 22)); i++) {
     const x = 12 + r() * (W - 24),
       y = SHORE + 38 + r() * (H - SHORE - 40);
     if (

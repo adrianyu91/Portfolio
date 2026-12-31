@@ -15,13 +15,13 @@ export function sky2(g: Ctx, W: number, s: Sun, P: Sky, tower: number) {
     }
   const q0 = rng(33);
   if (P.lit > 0.95 && s.alt < -6)
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < W / 7; i++) {
       const b = q0();
-      R(g, b < 0.3 ? '#ffffff' : '#8f98d8', q0() * W, q0() * 52);
+      R(g, b < 0.3 ? '#ffffff' : '#8f98d8', q0() * W, q0() * (HZ - 34));
     }
   const up = s.alt > -2,
     sx = up ? W * (0.06 + 0.88 * s.p) : W * (0.2 + 0.6 * ((((s.ha / rad + 360) % 360) - 90) / 180)),
-    sy = up ? HZ - 72 * Math.pow(Math.max(0, s.alt) / 70, 0.6) + 3 : 22;
+    sy = up ? HZ - 120 * Math.pow(Math.max(0, s.alt) / 70, 0.6) + 3 : 30;
   if (up) {
     disc(g, mix('#ffb060', '#fff0b0', Math.min(1, Math.max(0, s.alt / 15))), sx, sy, 10);
     disc(g, '#fff8dc', sx, sy, 7);
@@ -32,7 +32,7 @@ export function sky2(g: Ctx, W: number, s: Sun, P: Sky, tower: number) {
   const r = rng(21);
   for (let i = 0; i < W / 30; i++) {
     const x = r() * W,
-      y = 8 + r() * 42,
+      y = 10 + r() * (HZ - 56),
       w = 16 + r() * 36;
     R(g, P.cl, x, y, w, 2);
     R(g, P.cl, x + 5, y - 1, (w * 0.55) | 0, 1);
@@ -43,7 +43,8 @@ export function sky2(g: Ctx, W: number, s: Sun, P: Sky, tower: number) {
       let x = -4;
       while (x < W) {
         const w = Math.floor(wa + q() * (wb - wa)),
-          near = 1 - Math.min(1, Math.abs(x + w / 2 - cx) / (W * 0.55)),
+          // Buildings are tallest around the tower, however wide the town is.
+          near = 1 - Math.min(1, Math.abs(x + w / 2 - cx) / Math.min(W * 0.55, 460)),
           h = Math.floor(a + (b - a) * (0.35 * q() + 0.65 * near * (0.55 + 0.45 * q())));
         R(g, c, x, HZ - h, w, h);
         R(g, rim, s.p < 0.5 && up ? x : x + w - 1, HZ - h, 1, h);
@@ -59,33 +60,37 @@ export function sky2(g: Ctx, W: number, s: Sun, P: Sky, tower: number) {
         x += w + Math.floor(q() * 2);
       }
     };
-  row(P.far, P.farR, 14, 46, 9, 17, 0.08, 4);
-  row(P.near, P.nearR, 8, 40, 9, 20, 0.28, 17);
-  for (let y = 0; y < 12; y++) {
-    const w = Math.sqrt(1 - ((11 - y) / 12) ** 2) * 19;
-    R(g, y % 4 === 3 ? P.t2 : P.t1, cx - 34 - w, HZ - 16 + y, (w * 2) | 0, 1);
+  row(P.far, P.farR, 24, 78, 11, 21, 0.08, 4);
+  row(P.near, P.nearR, 14, 64, 11, 24, 0.28, 17);
+  // Stadium.
+  for (let y = 0; y < 18; y++) {
+    const w = Math.sqrt(1 - ((17 - y) / 18) ** 2) * 28;
+    R(g, y % 5 === 4 ? P.t2 : P.t1, cx - 50 - w, HZ - 25 + y, (w * 2) | 0, 1);
   }
-  R(g, P.t2, cx - 53, HZ - 5, 38, 5);
-  for (let y = 34; y < HZ; y++) {
-    const w = 1.5 + (y - 34) ** 2 / 760;
-    R(g, P.t1, cx - w, y, Math.max(3, Math.round(w * 2)));
+  R(g, P.t2, cx - 78, HZ - 7, 56, 7);
+  for (let i = 0; i < 13; i++) R(g, mix(P.t2, '#ffdf8e', P.lit), cx - 75 + i * 4, HZ - 4, 2, 1);
+  // CN Tower, drawn down from its tip.
+  const ty = HZ - 136;
+  for (let y = ty + 52; y < HZ; y++) {
+    const w = 2 + (y - ty - 52) ** 2 / 1050;
+    R(g, P.t1, cx - w, y, Math.max(4, Math.round(w * 2)));
     R(g, P.t2, cx + w * 0.3, y, Math.max(1, Math.round(w * 0.7)));
   }
-  R(g, P.t1, cx - 1, 14, 3, 20);
-  R(g, P.t2, cx + 1, 14, 1, 20);
-  R(g, P.t1, cx, 2, 1, 13);
-  R(g, '#ff4a5a', cx, 2, 1, 3);
-  R(g, P.t2, cx - 3, 19, 7, 2);
-  R(g, P.t1, cx - 7, 28, 15, 2);
-  R(g, P.near, cx - 9, 30, 19, 3);
-  for (let i = 0; i < 6; i++) R(g, mix(P.t1, '#ffe08a', P.lit), cx - 8 + i * 3, 31, 2, 1);
-  R(g, mix(P.t2, '#ff5a6a', 0.4 + 0.6 * P.lit), cx - 8, 33, 17, 1);
-  R(g, P.t2, cx - 5, 34, 11, 2);
+  R(g, P.t1, cx - 2, ty + 22, 4, 30);
+  R(g, P.t2, cx + 1, ty + 22, 1, 30);
+  R(g, P.t1, cx - 1, ty, 2, 22);
+  R(g, '#ff4a5a', cx - 1, ty, 2, 4);
+  R(g, P.t2, cx - 4, ty + 30, 8, 3);
+  R(g, P.t1, cx - 10, ty + 42, 20, 3);
+  R(g, P.near, cx - 13, ty + 45, 26, 4);
+  for (let i = 0; i < 8; i++) R(g, mix(P.t1, '#ffe08a', P.lit), cx - 12 + i * 3, ty + 46, 2, 2);
+  R(g, mix(P.t2, '#ff5a6a', 0.4 + 0.6 * P.lit), cx - 12, ty + 49, 24, 1);
+  R(g, P.t2, cx - 8, ty + 50, 16, 3);
   for (let y = HZ; y < SHORE; y++)
     g.drawImage(
       g.canvas,
       0,
-      Math.max(0, Math.floor(HZ - 1 - (y - HZ) * 4.6)),
+      Math.max(0, Math.floor(HZ - 1 - (y - HZ) * 8)),
       W,
       1,
       Math.round(Math.sin(y * 1.7) * 2),

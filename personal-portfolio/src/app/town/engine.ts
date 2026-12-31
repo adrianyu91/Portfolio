@@ -3,7 +3,18 @@
 import { about, cases, projects, type CaseId } from '../content.ts';
 import { drawBuilding } from './buildings.ts';
 import { makeMe, type Walker as Sprites } from './character.ts';
-import { HZ, ROOM, SHORE, caseX, type BuildingId, type Point } from './layouts.ts';
+import {
+  HZ,
+  ROOM,
+  SHORE,
+  cameraTop,
+  caseX,
+  fitWidth,
+  isTall,
+  townScale,
+  type BuildingId,
+  type Point,
+} from './layouts.ts';
 import { O2, SEAS, glow, lamp as lampColours, DAWN, KEY, type Season, type Sky } from './palette.ts';
 import { R, disc, hx, mix, mk, rng, setSignFont } from './pixel.ts';
 import { makeProps, snowCap, softTree, type Props } from './props.ts';
@@ -105,7 +116,8 @@ function grade(src: HTMLCanvasElement, P: Sky, o: GradeOptions = {}) {
     if (!a[i + 3]) continue;
     const key = a[i] + ',' + a[i + 1] + ',' + a[i + 2],
       on = lampColours.has(key) && !o.map,
-      gw = o.map ? null : glow[key],
+      // Letters carved in stone stay dark until night, so they can be read at sunset.
+      gw = o.map || (key === '58,57,107' && lit < 0.95) ? null : glow[key],
       l = a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11,
       m = o.map ? o.map[n] * o.ml! * 0.8 : 0;
     for (let j = 0; j < 3; j++) {
@@ -189,8 +201,8 @@ export function createTown(canvas: HTMLCanvasElement, initial: Settings, events:
   };
 
   /** Lays the town out for the screen shape. */
-  function build() {
-    world = buildWorld(tall!, closed);
+  function build(width: number) {
+    world = buildWorld(tall!, width, closed);
     const { W, H } = world.L;
     lampMap = new Float32Array(W * H);
     const light = (lx: number, ly: number, rr: number, a: number) => {
@@ -405,7 +417,7 @@ export function createTown(canvas: HTMLCanvasElement, initial: Settings, events:
     const w = window.innerWidth,
       h = window.innerHeight,
       W = size2d();
-    s = inside ? Math.min(w / W.W, (h - 90) / W.H) : Math.max(w / W.W, h / W.H, tall ? 1.3 : 0);
+    s = inside ? Math.min(w / W.W, (h - 90) / W.H) : townScale(w, h, world.L, tall!);
     k = Math.ceil(s * Math.min(window.devicePixelRatio || 1, 3));
     VW = w / s;
     VH = h / s;
@@ -424,12 +436,25 @@ export function createTown(canvas: HTMLCanvasElement, initial: Settings, events:
   };
 
   function resize() {
-    const t = window.innerWidth / window.innerHeight < 0.95;
-    if (t !== tall) {
+    const t = isTall(window.innerWidth, window.innerHeight),
+      width = fitWidth(window.innerWidth, window.innerHeight, t),
+      turned = t !== tall;
+    if (turned || width !== world.L.W) {
+      // The walker keeps his place from the middle of the town, unless the layout itself changes.
+      const offset = turned ? null : me.x - world.L.W / 2;
       tall = t;
-      build();
-      if (!inside) home();
-      events.view({ inside, tall });
+      build(width);
+      // Inside, the figure stands in the room, and leaving puts him at the new door.
+      if (!inside) {
+        if (offset === null) home();
+        else {
+          me.x = width / 2 + offset;
+          route = [];
+          goal = null;
+          if (!townArea(world).free(me.x, me.y)) home();
+        }
+      }
+      if (turned) events.view({ inside, tall });
     }
     view();
   }
@@ -650,7 +675,7 @@ export function createTown(canvas: HTMLCanvasElement, initial: Settings, events:
       ? tall
         ? (Z.H - VH) / 2
         : Math.min((Z.H - VH) / 2, Z.H - VH + 16 / s)
-      : clamp(Z.H, VH, me.y - VH * (tall ? 0.66 : 0.86));
+      : cameraTop(world.L, tall!, VH, me.y);
     g.setTransform(k, 0, 0, k, 0, 0);
     g.imageSmoothingEnabled = false;
     g.fillStyle = O2;
@@ -691,7 +716,7 @@ export function createTown(canvas: HTMLCanvasElement, initial: Settings, events:
     if (sunNow.alt > 0)
       for (let i = 0; i < 6; i++) {
         const x = ((t / 40) % (L.W + 220)) - 60 - i * 9,
-          y = 17 + (i % 2) * 5 + i * 2,
+          y = 34 + (i % 2) * 5 + i * 2,
           u = Math.sin(t / 140 + i * 9) > 0 ? 1 : 0;
         R(g, sky.near, x - 2, y - u, 2, 1);
         R(g, sky.near, x, y, 1, 1);

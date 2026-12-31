@@ -38,10 +38,21 @@ test('buildings follow the project list, then About Me', () => {
   assert.deepEqual(ORDER, [...projects.map((p) => p.id), 'mus']);
 });
 
-for (const tall of [false, true]) {
-  const name = tall ? 'tall' : 'wide';
-  const world = buildWorld(tall, closed);
+// Three wide widths, and the tall layout from its narrowest to its widest reference size.
+const layouts = [
+  ...[700, 960, 1270].map((width) => [false, width]),
+  ...[300, 324, 532, 640].map((width) => [true, width]),
+];
+
+for (const [tall, width] of layouts) {
+  const name = `${tall ? 'tall' : 'wide'} ${width}`;
+  const world = buildWorld(tall, width, closed);
   const area = townArea(world);
+
+  test(`${name}: the opening spot is free and every building is inside the town`, () => {
+    assert.ok(area.free(world.L.plaza[0], world.L.plaza[1] + 12));
+    for (const b of world.buildings) assert.ok(b.x - b.hw >= 0 && b.x + b.hw <= world.L.W, b.id);
+  });
 
   test(`${name}: walks between every pair of buildings`, () => {
     for (const from of world.buildings)
