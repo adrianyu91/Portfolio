@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { useTheme } from 'next-themes';
+import { useMountedTheme } from '../hooks/useMountedTheme';
 import ThemeToggle from './ThemeToggle';
 import { HiMenu, HiX } from 'react-icons/hi';
 
 const Navbar = () => {
-  const { theme } = useTheme();
+  const { theme } = useMountedTheme();
   const textColor = theme === 'dark' ? 'text-white' : 'text-black';
   const bgColor = theme === 'dark' ? 'bg-[#0f172a]' : 'bg-white';
   const [mobileOpen, setMobileOpen] = useState(false);

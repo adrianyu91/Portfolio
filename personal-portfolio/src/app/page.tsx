@@ -8,10 +8,10 @@ import AboutSection from './components/AboutSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
 import { useScrollFade } from "./hooks/useScrollFade";
-import { useTheme } from 'next-themes';
+import { useMountedTheme } from './hooks/useMountedTheme';
 
 export default function Home() {
-  const { theme } = useTheme();
+  const { theme } = useMountedTheme();
   useScrollFade();
 
   return (

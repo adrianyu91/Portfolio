@@ -1,10 +1,10 @@
 'use client';
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { useTheme } from 'next-themes';
+import { useMountedTheme } from '../hooks/useMountedTheme';
 
 export default function ContactSection() {
-  const { theme } = useTheme();
+  const { theme } = useMountedTheme();
   const form = useRef<HTMLFormElement>(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);

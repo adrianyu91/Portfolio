@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useTheme } from 'next-themes';
+import { useMountedTheme } from '../hooks/useMountedTheme';
 import {
   SiJavascript,
   SiTypescript,
@@ -39,7 +39,7 @@ const technologies = [
 ];
 
 export default function AboutSection() {
-  const { theme } = useTheme();
+  const { theme } = useMountedTheme();
 
   return (
     <section
