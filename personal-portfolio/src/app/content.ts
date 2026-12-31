@@ -101,3 +101,37 @@ export const projects: Project[] = [
     link: 'https://github.com/adrianyu91/Bookstore-Application',
   },
 ];
+
+export const meta = {
+  title: 'Adrian Yu, computer engineer',
+  description:
+    'Adrian Yu, computer engineer in Toronto, Ontario. Projects, what broke in each and how it was fixed.',
+  url: 'https://adrian-yu.vercel.app',
+};
+
+export const ui = {
+  sections: {
+    description: 'Description',
+    pins: 'Pin configuration',
+    projects: 'Projects and errata',
+    contact: 'Contact',
+  },
+  links: { email: 'Email', github: 'GitHub', linkedin: 'LinkedIn', resume: 'Resume' },
+  chip: {
+    group: 'Skills. Select one to see the projects that use it.',
+    initials: 'AY',
+    prompt: 'select a pin',
+  },
+  project: { issue: 'Known issue', fix: 'Fix', source: 'Source on GitHub' },
+  theme: { toDark: 'Dark theme', toLight: 'Light theme' },
+  form: {
+    name: 'Name',
+    email: 'Email',
+    subject: 'Subject',
+    message: 'Message',
+    send: 'Send message',
+    sending: 'Sending...',
+    success: 'Message sent.',
+    error: `Message not sent. Try again, or email ${links.email}.`,
+  },
+};

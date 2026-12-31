@@ -1,104 +1,72 @@
 'use client';
-import { useRef, useState } from 'react';
+
+import { FormEvent, useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { useMountedTheme } from '../hooks/useMountedTheme';
+import { ui } from '../content';
+
+const fields = [
+  { name: 'user_name', label: ui.form.name, type: 'text', autoComplete: 'name' },
+  { name: 'user_email', label: ui.form.email, type: 'email', autoComplete: 'email' },
+  { name: 'user_subject', label: ui.form.subject, type: 'text', autoComplete: 'off' },
+];
+
+type Status = 'idle' | 'sending' | 'success' | 'error';
 
 export default function ContactSection() {
-  const { theme } = useMountedTheme();
-  const form = useRef<HTMLFormElement>(null);
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  // Submitting before hydration would put the message in the URL.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
-  const sendEmail = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.current) return;
-
-    setLoading(true);
-    setError(false);
-    setSuccess(false);
-
-    emailjs
-      .sendForm(
+  const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    setStatus('sending');
+    try {
+      await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        form.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
-      )
-      .then(() => {
-        setSuccess(true);
-        setLoading(false);
-        form.current?.reset();
-        setTimeout(() => setSuccess(false), 5000);
-      })
-      .catch((err) => {
-        console.error('EmailJS Error:', err);
-        setError(true);
-        setLoading(false);
-      });
+        form,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
+      );
+      form.reset();
+      setStatus('success');
+    } catch (error) {
+      console.warn('EmailJS send failed', error);
+      setStatus('error');
+    }
   };
 
-  const inputBg = theme === 'dark' ? 'bg-white/5' : 'bg-black/5';
-  const textColor = theme === 'dark' ? 'text-white' : 'text-black';
-  const borderColor = theme === 'dark' ? 'border-gray-700' : 'border-gray-300';
-  const buttonBg = theme === 'dark' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-blue-600 hover:bg-blue-700';
-
   return (
-    <section
-      id="contact"
-      className={`min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 md:px-8 transition-colors duration-500 ${
-        theme === 'dark' ? 'bg-gray-950' : 'bg-gray-100'
-      }`}
-    >
-      <h2 className={`text-3xl sm:text-4xl font-semibold mb-8 ${textColor} text-center`}>
-        Contact Me
-      </h2>
-
-      <form
-        ref={form}
-        onSubmit={sendEmail}
-        className={`w-full max-w-xl space-y-4 sm:space-y-6 p-6 sm:p-8 rounded-xl shadow-md transition-colors duration-500 ${
-          theme === 'dark' ? 'bg-gray-900' : 'bg-white'
-        }`}
-      >
-        {['Name', 'Email', 'Subject'].map((field) => (
-          <div key={field} className="flex flex-col">
-            <label htmlFor={field.toLowerCase()} className={`mb-1 sm:mb-2 font-medium ${textColor} text-sm sm:text-base`}>
-              {field}
-            </label>
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">{ui.sections.contact}</h2>
+      <form onSubmit={sendEmail}>
+        {fields.map((field) => (
+          <div key={field.name} className={field.name === 'user_subject' ? 'field wide' : 'field'}>
+            <label htmlFor={field.name}>{field.label}</label>
             <input
-              type={field === 'Email' ? 'email' : 'text'}
-              name={field === 'Email' ? 'user_email' : `user_${field.toLowerCase()}`}
-              id={field.toLowerCase()}
+              id={field.name}
+              name={field.name}
+              type={field.type}
+              autoComplete={field.autoComplete}
               required
-              className={`px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${borderColor} ${inputBg} ${textColor}`}
             />
           </div>
         ))}
-
-        <div className="flex flex-col">
-          <label htmlFor="message" className={`mb-1 sm:mb-2 font-medium ${textColor} text-sm sm:text-base`}>
-            Message
-          </label>
-          <textarea
-            name="message"
-            id="message"
-            rows={5}
-            required
-            className={`px-3 sm:px-4 py-2 sm:py-3 rounded-lg border ${borderColor} ${inputBg} ${textColor}`}
-          />
+        <div className="field wide">
+          <label htmlFor="message">{ui.form.message}</label>
+          <textarea id="message" name="message" rows={5} required />
         </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className={`text-white px-6 py-2 sm:py-3 w-full sm:w-auto rounded-lg transition ${buttonBg}`}
-        >
-          {loading ? 'Sending...' : 'Send Message'}
-        </button>
-
-        {success && <p className="text-green-500 mt-2 transition-opacity duration-500 text-center">Message sent successfully!</p>}
-        {error && <p className="text-red-500 mt-2 transition-opacity duration-500 text-center">Something went wrong. Please try again.</p>}
+        <div className="send wide">
+          <button type="submit" disabled={!ready} aria-disabled={status === 'sending'}>
+            {status === 'sending' ? ui.form.sending : ui.form.send}
+          </button>
+          <p role="status" className={status === 'error' ? 'failed' : undefined}>
+            {status === 'success' && ui.form.success}
+            {status === 'error' && ui.form.error}
+          </p>
+        </div>
       </form>
     </section>
   );

@@ -1,16 +1,20 @@
 'use client';
 
-import { useMountedTheme } from '../hooks/useMountedTheme';
+import { useTheme } from 'next-themes';
+import { ui } from '../content';
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useMountedTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
+  // Both labels are rendered and CSS shows one, so the server never has to know the theme.
   return (
     <button
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="p-2 rounded-md border border-gray-500 dark:border-gray-300"
+      type="button"
+      className="theme-toggle"
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+      <span className="when-light">{ui.theme.toDark}</span>
+      <span className="when-dark">{ui.theme.toLight}</span>
     </button>
   );
 }

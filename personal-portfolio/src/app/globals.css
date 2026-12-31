@@ -1,48 +1,460 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-/* Scroll fade animation */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Datasheet. Colours live here only; chip.test.mjs checks their contrast. */
+:root {
+  --bg: #ffffff;
+  --ink: #14181d;
+  --muted: #5a636d;
+  --signal: #c93a08;
+  --dim: #6a727b;
+  --hair: #dde1e5;
+  --hair-strong: #b9c0c7;
+  --chip: #14181d;
+  --chip-ink: #ffffff;
+  --chip-muted: #b9c0c7;
+  color-scheme: light;
 }
 
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease forwards;
+.dark {
+  --bg: #12161a;
+  --ink: #eef1f3;
+  --muted: #a3adb6;
+  --signal: #ff8a5c;
+  --dim: #868f98;
+  --hair: #2a3138;
+  --hair-strong: #48515a;
+  --chip: #e6eaed;
+  --chip-ink: #14181d;
+  --chip-muted: #4a525b;
+  color-scheme: dark;
 }
 
-.delay-300 {
-  animation-delay: 0.3s;
-}
-
-.scroll-fade {
-  opacity: 0;
-  transform: translateY(-40px);
-  transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
-}
-
-.scroll-fade.visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Smooth scrolling */
 html {
-  scroll-behavior: smooth;
-  background-color: #0f172a;
+  background: var(--bg);
 }
 
-/* Base styles - rely on Tailwind for bg/text colors */
 body {
-  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-archivo), sans-serif;
+  overflow-wrap: break-word;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  max-width: 1120px;
+  margin: auto;
+  padding: 28px 28px 80px;
+}
+
+/* Header */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+  border-top: 10px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 12px 0 10px;
+}
+
+.masthead h1 {
+  font-size: clamp(46px, 9vw, 112px);
+  line-height: 0.88;
+  font-weight: 750;
+  font-stretch: 78%;
+  letter-spacing: -0.025em;
+}
+
+.part {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.part b {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.theme-toggle {
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.theme-toggle .when-dark,
+.dark .theme-toggle .when-light {
+  display: none;
+}
+
+.dark .theme-toggle .when-dark {
+  display: inline;
+}
+
+/* Description and pin configuration */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 44px;
+  padding: 30px 0 40px;
+}
+
+.page h2 {
+  font-size: 21px;
+  font-weight: 700;
+  font-stretch: 88%;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.top p {
+  max-width: 44ch;
+  margin-bottom: 12px;
+}
+
+.links a {
+  display: inline-block;
+  margin-right: 18px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+/* Chip */
+.chip {
+  display: grid;
+  grid-template-columns:
+    minmax(max-content, 1fr) minmax(0, 240px)
+    minmax(max-content, 1fr);
+  padding-top: 4px;
+}
+
+.pins {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 14px 0;
+}
+
+.pin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pins-right .pin {
+  flex-direction: row-reverse;
+}
+
+.pin::after {
+  content: "";
+  width: 36px;
+  height: 26px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.pins-left .pin::after {
+  border-right: 0;
+}
+
+.pins-right .pin::after {
+  border-left: 0;
+}
+
+.pin:hover,
+.pin[aria-pressed="true"] {
+  color: var(--signal);
+}
+
+.pin:hover::after,
+.pin[aria-pressed="true"]::after {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.chip-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 10px 16px;
+  text-align: center;
+  background: var(--chip);
+  color: var(--chip-ink);
+}
+
+/* Pin 1 notch */
+.chip-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 20px;
+  margin-left: -20px;
+  border-radius: 0 0 40px 40px;
+  background: var(--bg);
+}
+
+.chip-initials {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 750;
+  font-stretch: 78%;
+}
+
+.chip-note {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--chip-muted);
+}
+
+.chip-body ul {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.chip-body li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.chip-body :focus-visible {
+  outline-color: var(--chip-ink);
+}
+
+/* Projects and errata */
+.page .projects-title {
+  border: 0;
+  margin: 0;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 8px 32px;
+  border-top: 1px solid var(--ink);
+  padding: 20px 0 28px;
+  scroll-margin-top: 16px;
+}
+
+.project h3 {
+  font-size: 29px;
+  line-height: 1.05;
+  font-weight: 700;
+  font-stretch: 80%;
+}
+
+.project small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.source {
+  display: inline-block;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.errata {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.errata dt {
+  border-bottom: 1px solid var(--hair-strong);
+  padding: 4px 12px 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.errata dd {
+  border-bottom: 1px solid var(--hair);
+  padding: 8px 12px 8px 0;
+}
+
+.errata .issue {
+  color: var(--signal);
+}
+
+/* Row and column placement, so the source order stays term then detail. */
+.errata dt:nth-of-type(1) { grid-area: 1 / 1; }
+.errata dd:nth-of-type(1) { grid-area: 2 / 1; }
+.errata dt:nth-of-type(2) { grid-area: 1 / 2; }
+.errata dd:nth-of-type(2) { grid-area: 2 / 2; }
+
+/* Dimmed rows change colour, not opacity, so they stay readable. */
+.project.dim,
+.project.dim :is(small, dt, dd, a) {
+  color: var(--dim);
+}
+
+.project.dim h3 {
+  font-weight: 500;
+}
+
+/* Contact */
+.contact {
+  padding: 24px 0 48px;
+}
+
+.contact form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+  max-width: 760px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.send button {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.send button[aria-disabled="true"] {
+  cursor: progress;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.send .failed {
+  color: var(--signal);
+}
+
+/* Footer */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 10px solid var(--ink);
+  padding-top: 14px;
+}
+
+.colophon p {
+  max-width: 52ch;
+}
+
+.colophon a {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 16px 16px 60px;
+  }
+
+  .masthead,
+  .top,
+  .project,
+  .contact form,
+  .errata {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .part {
+    text-align: left;
+  }
+
+  .top {
+    gap: 26px;
+  }
+
+  .errata dt:nth-of-type(n),
+  .errata dd:nth-of-type(n) {
+    grid-area: auto;
+  }
+
+  .pin {
+    gap: 6px;
+  }
+
+  .pin::after {
+    width: 14px;
+    height: 22px;
+  }
+
+  .chip-body {
+    padding-inline: 4px;
+  }
+}
