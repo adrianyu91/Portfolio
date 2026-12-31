@@ -8,14 +8,14 @@
 
 | Tag | Date | What |
 | --- | --- | --- |
-| v0.2.0 | 2026-12-30 | Datasheet redesign, new README and link preview |
+| v0.2.0 | 2026-12-31 | Pixel town home page, new README and link preview |
 | v0.1.1 | 2026-12-30 | Next.js security update |
 | v0.1.0 | 2025-09-25 | Site before the security update (vulnerable) |
 
-## v0.2.0 - 2026-12-30 - feat/redesign
+## v0.2.0 - 2026-12-31 - feat/town
 
-- What changed: new Datasheet design with a pin configuration that filters projects by technology, a projects and errata list, and a light default theme. Removed the unused react-icons dependency and unused images in `public/`. The README now describes the finished site. The link preview image shows the new header and pin configuration.
-- Files: `personal-portfolio/src/app/` (page, components, content, styles), `personal-portfolio/package.json`, `personal-portfolio/package-lock.json` (version only), `personal-portfolio/public/` (unused files removed, `portfolio.png` replaced), `README.md`, `VERSION.md`
+- What changed: the home page is a pixel town of Toronto. Each project is a building that opens its own screen, the About Me building holds the background and contact cases, and a Settings panel sets the time of day, season, lamps, weather and character colours (saved in the browser). A text version of the project list is available from the menu, and visitors without JavaScript get it on the page. The contact form opens from the town. The README describes the town, and the link preview image shows the town at dusk.
+- Files: `personal-portfolio/src/app/` (page, layout, town, content, styles), `personal-portfolio/public/portfolio.png`, `AGENTS.md`, `README.md`, `VERSION.md`, `docs/design/` (old design explorations removed)
 - Ops: none.
 
 ## v0.1.1 - 2026-12-30 - feat/security-next-15.5.31

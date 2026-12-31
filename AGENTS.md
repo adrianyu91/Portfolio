@@ -12,7 +12,7 @@ Adrian's personal site. Next.js App Router in `personal-portfolio/`. Vercel proj
 
 ## Workflow for this repo
 - Work on the branch named in the card. Never push to `main`, never force-push, never create tags, no AI co-author trailers. Commit only your own paths.
-- Checks: `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, then `npm run start` on a spare port and a browser check at 1440x900 and 390x844 in both themes.
+- Checks: `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, then `npm run start` on a spare port and a browser check at 1440x900 and 390x844 in day and night.
 - Vercel previews need Adrian's Vercel login. Run the checks above on the branch and treat them as the preview test.
 - Stop servers by their own PID or port. Never use `pkill` or `killall`; live bots run on this Mac.
 - `main` changes only through a Ship approved by Adrian.
